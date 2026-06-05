@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Room</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .room-box{
+            width:500px;
+            background:#111827;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h1{
+            color:white;
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        label{
+            color:white;
+            display:block;
+            margin-bottom:8px;
+        }
+
+        select{
+            width:100%;
+            padding:12px;
+            margin-bottom:20px;
+            border:none;
+            border-radius:8px;
+            background:#1f2937;
+            color:white;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            background:#3b82f6;
+            color:white;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .room-code{
+            margin-top:20px;
+            text-align:center;
+            color:#22c55e;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="room-box">
+
+    <h1>Create Room</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Programming Language</label>
+
+        <select name="language">
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="C++">C++</option>
+        </select>
+
+        <label>Contest Timer</label>
+
+        <select name="timer">
+            <option value="15">15 Minutes</option>
+            <option value="30">30 Minutes</option>
+            <option value="60">60 Minutes</option>
+        </select>
+
+        <button type="submit">Create Room</button>
+
+    </form>
+
+    {% if room_code %}
+        <div class="room-code">
+            Room Code: {{ room_code }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

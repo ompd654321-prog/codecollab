@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'rooms',
     'contests',
     'leaderboard',
+    'questions',
 ]
 
 MIDDLEWARE = [

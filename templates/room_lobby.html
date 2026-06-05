@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Room Lobby</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .box{
+            width:600px;
+            background:#111827;
+            padding:40px;
+            border-radius:15px;
+            text-align:center;
+        }
+
+        h1{
+            margin-bottom:20px;
+        }
+
+        p{
+            margin:10px 0;
+            font-size:18px;
+        }
+
+        button{
+            margin-top:20px;
+            padding:12px 25px;
+            border:none;
+            border-radius:8px;
+            background:#3b82f6;
+            color:white;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Room Lobby</h1>
+
+    <p><strong>Room Code:</strong> {{ room.room_code }}</p>
+
+    <p><strong>Language:</strong> {{ room.language }}</p>
+
+    <p><strong>Timer:</strong> {{ room.timer }} Minutes</p>
+
+    <p><strong>Question:</strong> {{ room.question.title }}</p>
+
+    <button>Start Contest</button>
+
+</div>
+
+</body>
+</html>
